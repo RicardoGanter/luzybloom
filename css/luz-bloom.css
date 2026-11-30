@@ -23,18 +23,26 @@ main section[id] {
 }
 
 .lb-navbar {
+    min-height: 58px;
     box-shadow: 0 2px 16px rgb(52 45 42 / 9%);
 }
 
-.lb-navbar .navbar-brand {
-    margin-right: 1.5rem;
+.lb-navbar.header-center.navbar .navbar-brand {
+    position: absolute;
+    top: 2px;
+    left: 50%;
+    margin: 0;
+    transform: translateX(-50%);
 }
 
 .lb-brand img {
     display: block;
     width: auto;
-    max-width: 138px;
-    max-height: 58px;
+    height: 44px;
+    max-width: 48px;
+    max-height: 44px;
+    margin: 0;
+    position: static;
 }
 
 .lb-navbar .nav-link {
@@ -45,6 +53,33 @@ main section[id] {
 .lb-navbar .nav-link:hover,
 .lb-navbar .nav-link.active {
     color: var(--lb-cocoa-light);
+}
+
+.lb-navbar .navbar-toggler-icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    background-image:
+        linear-gradient(var(--lb-ink), var(--lb-ink)),
+        linear-gradient(var(--lb-ink), var(--lb-ink)),
+        linear-gradient(var(--lb-ink), var(--lb-ink));
+    background-repeat: no-repeat;
+    background-position: 0 4px, 0 11px, 0 18px;
+    background-size: 24px 2px;
+}
+
+.lb-navbar .navbar-toggler .navbar-toggler-icon::after {
+    content: none;
+}
+
+@media (max-width: 991.98px) {
+    .lb-navbar > .container {
+        position: static;
+    }
+
+    .lb-navbar .navbar-toggler {
+        top: 14px;
+    }
 }
 
 .lb-hero {
@@ -390,5 +425,11 @@ main section[id] {
 
     .lb-contact-card {
         padding: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
 }

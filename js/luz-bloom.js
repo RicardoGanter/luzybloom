@@ -93,8 +93,10 @@ document.addEventListener("DOMContentLoaded", function () {
             messageField.value.trim()
         ].join(" ");
 
-        whatsappLink.href = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(text);
+        const whatsappUrl = "https://wa.me/" + phoneNumber + "?text=" + encodeURIComponent(text);
+        whatsappLink.href = whatsappUrl;
         whatsappLink.hidden = false;
-        status.textContent = "Tu mensaje está listo. Selecciona el enlace para abrir WhatsApp.";
+        window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        status.textContent = "Confirma el envío en WhatsApp. Si no se abrió, continúa con el enlace.";
     });
 });
